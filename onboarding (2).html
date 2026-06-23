@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Service Onboarding | Jo Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface2: #1E2530;
+    --border: #30363D;
+    --accent: #2EA043;
+    --accent2: #388BFD;
+    --accent3: #F78166;
+    --accent4: #E3B341;
+    --text: #E6EDF3;
+    --muted: #7D8590;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: fixed;
+    right: 0; top: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo .brand {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .sidebar-logo .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .sidebar-nav {
+    padding: 12px 0;
+    flex: 1;
+  }
+
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 20px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.15s;
+    font-size: 13.5px;
+    color: var(--muted);
+    border-right: 3px solid transparent;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: rgba(46,160,67,0.1); color: var(--accent); border-right-color: var(--accent); }
+  .nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+
+  /* ─── MAIN ─── */
+  .main {
+    margin-right: 260px;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0D1117 0%, #111827 40%, #0f2027 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 48px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(46,160,67,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(46,160,67,0.15);
+    border: 1px solid rgba(46,160,67,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat .num {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .stat .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    padding: 36px 48px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  /* ─── CARDS GRID ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+  }
+
+  .card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .card .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent2);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .card .card-link:hover { gap: 8px; }
+
+  /* ─── VIDEO GRID ─── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .video-card:hover { border-color: var(--accent4); }
+
+  .video-thumb {
+    background: linear-gradient(135deg, #1a2332, #243040);
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .video-thumb .play-btn {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .video-card:hover .play-btn { background: rgba(56,139,253,0.4); }
+
+  .video-info {
+    padding: 14px 16px;
+  }
+
+  .video-info h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .video-info p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .video-info a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent2);
+    text-decoration: none;
+    background: rgba(56,139,253,0.1);
+    border: 1px solid rgba(56,139,253,0.25);
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+
+  .video-info a:hover { background: rgba(56,139,253,0.2); }
+
+  /* ─── PROBLEMS TREE ─── */
+  .problem-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .cat-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .cat-btn .cat-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+  .cat-btn:hover, .cat-btn.active { border-color: var(--accent); background: rgba(46,160,67,0.08); color: var(--accent); }
+
+  .problem-detail {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: none;
+  }
+
+  .problem-detail.open { display: block; }
+
+  .detail-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .detail-header h3 { font-size: 16px; font-weight: 800; }
+  .detail-header .back-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: color 0.15s;
+  }
+  .detail-header .back-btn:hover { color: var(--text); }
+
+  .sub-items { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+  .sub-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .sub-toggle {
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.15s;
+  }
+
+  .sub-toggle:hover { background: rgba(56,139,253,0.07); }
+
+  .sub-toggle .arrow {
+    font-size: 10px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+
+  .sub-toggle.open .arrow { transform: rotate(90deg); }
+
+  .sub-content {
+    display: none;
+    padding: 0 18px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    border-top: 1px solid var(--border);
+  }
+
+  .sub-content.open { display: block; padding-top: 12px; }
+
+  .sub-content .note {
+    background: rgba(227,179,65,0.1);
+    border: 1px solid rgba(227,179,65,0.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--accent4);
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+
+  .sub-content .tip {
+    background: rgba(46,160,67,0.08);
+    border: 1px solid rgba(46,160,67,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--accent);
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+
+  /* ─── CHANNELS ─── */
+  .channels {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .channel-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .channel-row .ch-icon { font-size: 22px; }
+  .channel-row .ch-info h4 { font-size: 13.5px; font-weight: 700; }
+  .channel-row .ch-info p { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+
+  /* ─── LINKS SECTION ─── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+
+  .link-item:hover { border-color: var(--accent2); }
+  .link-item .link-icon { font-size: 20px; }
+  .link-item .link-text { font-size: 13px; font-weight: 600; }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0; right: 260px;
+    height: 3px;
+    background: var(--surface2);
+    z-index: 200;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.4s ease;
+  }
+
+  /* ─── TAGS ─── */
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-left: 6px;
+  }
+  .tag-green { background: rgba(46,160,67,0.15); color: var(--accent); }
+  .tag-blue { background: rgba(56,139,253,0.15); color: var(--accent2); }
+  .tag-red { background: rgba(247,129,102,0.15); color: var(--accent3); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-right: 0; }
+    .hero { padding: 32px 24px; }
+    .content { padding: 24px; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width: 16%"></div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">جو أكاديمي</div>
+    <div class="sub">دليل Onboarding — قسم الدعم الفني</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">البداية</div>
+    <div class="nav-item active" onclick="showSection('about')">
+      <span class="icon">🎓</span> عن جو أكاديمي
+    </div>
+    <div class="nav-item" onclick="showSection('overview')">
+      <span class="icon">🏠</span> نظرة عامة
+    </div>
+    <div class="nav-item" onclick="showSection('channels')">
+      <span class="icon">📞</span> قنوات التواصل
+    </div>
+    <div class="nav-item" onclick="showSection('links')">
+      <span class="icon">🔗</span> روابط هامة
+    </div>
+
+    <div class="nav-group-label">الأنظمة</div>
+    <div class="nav-item" onclick="showSection('crm')">
+      <span class="icon">🎫</span> Bitrix CRM
+    </div>
+    <div class="nav-item" onclick="showSection('admin')">
+      <span class="icon">⚙️</span> Admin Area
+    </div>
+    <div class="nav-item" onclick="showSection('trio')">
+      <span class="icon">📱</span> TRIO
+    </div>
+
+    <div class="nav-group-label">المشاكل والحلول</div>
+    <div class="nav-item" onclick="showSection('problems-technical')">
+      <span class="icon">🔧</span> مشاكل فنية / لوجستية
+    </div>
+    <div class="nav-item" onclick="showSection('problems-tech2')">
+      <span class="icon">💻</span> مشاكل تقنية
+    </div>
+    <div class="nav-item" onclick="showSection('problems-other')">
+      <span class="icon">📋</span> استفسارات وأخرى
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="hero">
+    <div class="hero-badge">🎓 دليل الموظف الجديد</div>
+    <h1>مرحباً في <span>قسم الدعم الفني</span></h1>
+    <p>دليلك الشامل لكل ما تحتاجه: الأنظمة، المشاكل، الحلول، والإجراءات. كل شيء في مكان واحد.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="num">3</span>
+        <span class="lbl">أنظمة رئيسية</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="num">6+</span>
+        <span class="lbl">فيديوهات تدريبية</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="num">16</span>
+        <span class="lbl">ساعة عمل</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── ABOUT ── -->
+    <div class="section active" id="section-about">
+      <div class="section-title">عن جو أكاديمي</div>
+      <div class="section-desc">تعرّف على جو أكاديمي — من نحن، رؤيتنا، خدماتنا، وإنجازاتنا.</div>
+
+      <div class="cards-grid" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-icon">🏢</div>
+          <h3>من نحن</h3>
+          <p>شركة تكنولوجيا تعليم رائدة تأسست عام 2014، وأطلقت أول وأكبر منصة تعليمية إلكترونية في الأردن والعالم العربي. استفاد منها ما يقارب 3 ملايين طالب.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔭</div>
+          <h3>رؤيتنا</h3>
+          <p>جيل عربي متمكن، مزوّد بالمعرفة والتفكير النقدي والمهارات الرقمية، وقادر على صناعة مستقبل مزدهر في مختلف أنحاء العالم العربي.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>رسالتنا</h3>
+          <p>تعزيز المعرفة والمهارات والسلوكيات من خلال تعليم رقمي موجّه ومُخصص، مدعوم بأحدث التقنيات.</p>
+        </div>
+      </div>
+
+      <div class="section-title" style="font-size:17px; margin-bottom:16px">خدمات المنصة</div>
+      <div class="cards-grid" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-icon">🎥</div>
+          <h3>حصص متنوعة</h3>
+          <p>حصص مباشرة ومسجلة وتفاعلية تقيس فهم الطالب أثناء الدرس عبر أسئلة يجيب عليها لاستكمال الحصة.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3>عُليم — المساعد الذكي</h3>
+          <p>تشات بوت مختص في المحتوى التعليمي يقدم إجابات فورية ويساعد على ربط المفاهيم.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>بنك شامل للمحتوى</h3>
+          <p>ملخصات، أسئلة، تمارين، نماذج امتحانات، وامتحانات وزارية سابقة لجميع المواد.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💳</div>
+          <h3>دفع مرن</h3>
+          <p>تفعيل فوري للحساب دون انتظار، مع خيارات دفع رقمية متعددة وإمكانية التقسيط دون فوائد.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏫</div>
+          <h3>مراكز ومكتبات</h3>
+          <p>شبكة مراكز ومكتبات منتشرة في أنحاء المملكة توفر دوسيات، ملخصات، وخدمات دعم وتفعيل.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🪟</div>
+          <h3>مجتمع شبابيك</h3>
+          <p>مجتمع تفاعلي للطلبة يتيح لهم التواصل وتبادل المعرفة.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title" style="font-size:17px; margin-bottom:16px">جو أكاديمي بالأرقام</div>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); margin-bottom:24px">
+        <div class="card" style="text-align:center">
+          <div style="font-size:36px; font-weight:900; color:var(--accent)">3M+</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px">طالب مستفيد</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:36px; font-weight:900; color:var(--accent2)">700</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px">موظف</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:36px; font-weight:900; color:var(--accent4)">600</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px">معلم متميز</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:36px; font-weight:900; color:var(--accent3)">2014</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px">سنة التأسيس</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title" style="font-size:17px; margin-bottom:8px">جو أكاديمي ومجموعة عُلا</div>
+      <div class="section-desc" style="margin-bottom:16px">جو أكاديمي جزء من مجموعة عُلا (Ula Group) التي تأسست عام 2025 لتوسيع نطاق الوصول إلى خدمات تعليمية رقمية في العالم العربي، وتضم إلى جانب جو أكاديمي: منصة علا في السعودية ومنصة علا في العراق.</div>
+
+      <div class="section-title" style="font-size:17px; margin-bottom:8px">مبادرات مجتمعية بارزة</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🏥</div>
+          <h3>مرضى السرطان</h3>
+          <p>دعم تعليمي رقمي مجاني لطلبة مركز الحسين للسرطان، مستمر منذ 2017.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⛺</div>
+          <h3>مخيمات اللاجئين</h3>
+          <p>منح تعليمية وبطاقات مجانية لدعم تعليم طلبة مخيم الزعتري.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <h3>منصة WISE</h3>
+          <p>تطوير منصة تعليمية لأكثر من مليون ونصف طالب في غزة والقدس والضفة في ظل ظروف الحرب.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🇯🇴</div>
+          <h3>منصة درسك</h3>
+          <p>إنتاج أكثر من 5000 حصة تعليمية مع وزارة التربية خلال جائحة كورونا.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── OVERVIEW ── -->
+    <div class="section" id="section-overview">
+      <div class="section-title">نظرة عامة على القسم</div>
+      <div class="section-desc">قسم دعم العملاء هو القسم المسؤول عن استقبال مكالمات ورسائل العملاء، الرد على استفساراتهم، حل مشاكلهم، التصعيد عند اللزوم، والتوثيق والمتابعة وضمان الجودة.</div>
+
+      <div class="cards-grid">
+        <div class="card" onclick="showSection('crm')" style="cursor:pointer">
+          <div class="card-icon">🎫</div>
+          <h3>Bitrix CRM <span class="tag tag-blue">نظام التذاكر</span></h3>
+          <p>رفع التيكتات، البحث عن تذاكر سابقة، وإدارة المشاكل والاستفسارات الواردة من العملاء.</p>
+          <span class="card-link">اعرف أكثر ←</span>
+        </div>
+        <div class="card" onclick="showSection('admin')" style="cursor:pointer">
+          <div class="card-icon">⚙️</div>
+          <h3>Admin Area <span class="tag tag-green">إدارة الحسابات</span></h3>
+          <p>إدارة حسابات الطلاب، الفواتير، التوصيل، المنح، وبطاقات المكتبة عبر لوحة التحكم.</p>
+          <span class="card-link">اعرف أكثر ←</span>
+        </div>
+        <div class="card" onclick="showSection('trio')" style="cursor:pointer">
+          <div class="card-icon">📱</div>
+          <h3>TRIO <span class="tag tag-red">المكالمات</span></h3>
+          <p>نظام استقبال وإجراء المكالمات مع العملاء والطلاب.</p>
+          <span class="card-link">اعرف أكثر ←</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title" style="font-size:17px; margin-bottom:16px">أنواع المشاكل التي ستتعامل معها</div>
+      <div class="cards-grid">
+        <div class="card" onclick="showSection('problems-technical')" style="cursor:pointer">
+          <div class="card-icon">🔧</div>
+          <h3>مشاكل فنية / لوجستية</h3>
+          <p>تحويل، شبابيك، بطاقات، استرداد، منح، دورات، توصيل، مالية، مستودع، ترقيات.</p>
+          <span class="card-link">عرض التفاصيل ←</span>
+        </div>
+        <div class="card" onclick="showSection('problems-tech2')" style="cursor:pointer">
+          <div class="card-icon">💻</div>
+          <h3>مشاكل تقنية</h3>
+          <p>أجهزة، System Down، مشاكل حسابات، دورات وملفات، التطبيق أو المنصة.</p>
+          <span class="card-link">عرض التفاصيل ←</span>
+        </div>
+        <div class="card" onclick="showSection('problems-other')" style="cursor:pointer">
+          <div class="card-icon">📋</div>
+          <h3>استفسارات وأخرى</h3>
+          <p>استفسارات، تواصل تجاري، شكاوى وبلاغات، مبيعات، Junk.</p>
+          <span class="card-link">عرض التفاصيل ←</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHANNELS ── -->
+    <div class="section" id="section-channels">
+      <div class="section-title">قنوات التواصل مع الدعم</div>
+      <div class="section-desc">ساعات العمل: من الساعة 9 صباحاً حتى الساعة 1 منتصف الليل.</div>
+      <div class="channels">
+        <div class="channel-row">
+          <span class="ch-icon">📞</span>
+          <div class="ch-info">
+            <h4>الهاتف</h4>
+            <p>0798006679 &nbsp;|&nbsp; 0782815670</p>
+          </div>
+        </div>
+        <div class="channel-row">
+          <span class="ch-icon">💬</span>
+          <div class="ch-info">
+            <h4>واتساب</h4>
+            <p>0792004566</p>
+          </div>
+        </div>
+        <div class="channel-row">
+          <span class="ch-icon">📘</span>
+          <div class="ch-info">
+            <h4>فيسبوك</h4>
+            <p>Jo Academy</p>
+          </div>
+        </div>
+        <div class="channel-row">
+          <span class="ch-icon">📸</span>
+          <div class="ch-info">
+            <h4>انستقرام</h4>
+            <p>Jo Academy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LINKS ── -->
+    <div class="section" id="section-links">
+      <div class="section-title">روابط وتعميمات هامة</div>
+      <div class="section-desc">تأكد من مراجعة هذه الروابط بانتظام وابقَ على اطلاع بالتعميمات المستمرة.</div>
+      <div class="links-grid">
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/12bVyO4CuiCraEWl9GLyJVAf6aij5I6zGWNOBKgEwSB0/edit" target="_blank">
+          <span class="link-icon">👨‍🏫</span>
+          <span class="link-text">أسماء المعلمين (تفاعلي ومباشر 2008-2009)</span>
+        </a>
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/1gD7s_Esn-DW3K4Evhz090k4xohqwz8XqAXO7wGapAGU/edit" target="_blank">
+          <span class="link-icon">🔗</span>
+          <span class="link-text">روابط هامة</span>
+        </a>
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/1-KqHuukc_ZKJ9QFKHFWbPDCpxb0VjyO-8mMgc-vwbBY/edit" target="_blank">
+          <span class="link-icon">📅</span>
+          <span class="link-text">مواعيد حصص المباشر</span>
+        </a>
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/1C_YsjKdwQUnSnj6AOsKAAbClv0UDb73Byf-UzgirZ4o/edit" target="_blank">
+          <span class="link-icon">🖥️</span>
+          <span class="link-text">تنظيم حلول مشاكل الأجهزة التعليمية</span>
+        </a>
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/1cgnZdlw3JQ65YcHodpdX1e4On8nTO3Zf6r4jCfm3Zm0/edit" target="_blank">
+          <span class="link-icon">🔐</span>
+          <span class="link-text">مشاكل تسجيل الدخول والمشاكل التقنية</span>
+        </a>
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/1L9N4x4je9nnExBF6A0mGriR1_kqdcaCcCguD8C7Cfl0/edit" target="_blank">
+          <span class="link-icon">🆕</span>
+          <span class="link-text">مشاكل تقنية محدثة</span>
+        </a>
+        <a class="link-item" href="https://drive.google.com/file/d/106GYZMkNoP0LKZQOPllvbuE93w5j8zRF/view" target="_blank">
+          <span class="link-icon">🖥</span>
+          <span class="link-text">مشاكل سطح المكتب</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── CRM ── -->
+    <div class="section" id="section-crm">
+      <div class="section-title">🎫 نظام Bitrix CRM</div>
+      <div class="section-desc">نظام التذاكر الرئيسي. يُستخدم لرفع كل المشاكل والاستفسارات الواردة من العملاء وتتبعها. الرابط: <a href="https://spa.joacademy.com/page/helpdesk_26/neechi/" target="_blank" style="color: var(--accent2)">spa.joacademy.com</a></div>
+
+      <div class="sub-items" style="padding:0; gap:12px; display:flex; flex-direction:column; margin-bottom:28px">
+
+        <div class="sub-item">
+          <div class="sub-toggle" onclick="toggleSub(this)">
+            <span>📌 الخطوة الأولى: البحث عن تيكت موجود مسبقاً</span>
+            <span class="arrow">›</span>
+          </div>
+          <div class="sub-content">
+            قبل رفع أي تيكت، ابحث أولاً عن تذاكر سابقة للطالب لتجنب التكرار. في الخطوة رقم 5 يظهر لك التيكتات المرفوعة مسبقاً.
+            <div class="note">⚠️ لا ترفع تيكت مكرر إذا وجدت تيكت مرفوع مسبقاً للطالب.</div>
+          </div>
+        </div>
+
+        <div class="sub-item">
+          <div class="sub-toggle" onclick="toggleSub(this)">
+            <span>➕ كيفية إنشاء تيكت جديد</span>
+            <span class="arrow">›</span>
+          </div>
+          <div class="sub-content">
+            1. ادخل على الرابط وانقر على <strong>Helpdesk 26</strong><br>
+            2. اختر <strong>Create / إنشاء</strong> (في حال عدم وجود تيكت للطالب)<br>
+            3. عبّئ جميع الخانات بالمعلومات المناسبة
+            <div class="tip">✅ تأكد من ملء جميع الحقول المطلوبة بدقة.</div>
+          </div>
+        </div>
+
+        <div class="sub-item">
+          <div class="sub-toggle" onclick="toggleSub(this)">
+            <span>🔄 حالات التيكت: محلول / غير محلول</span>
+            <span class="arrow">›</span>
+          </div>
+          <div class="sub-content">
+            — <strong>تيكت محلول</strong>: عندما تتم الإجابة أو حل المشكلة من قبل موظف الخط الأول.<br>
+            — <strong>تيكت غير محلول</strong>: عندما تحتاج المشكلة لتصعيد أو جهة أخرى، مع ذكر التفاصيل الكاملة.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── ADMIN ── -->
+    <div class="section" id="section-admin">
+      <div class="section-title">⚙️ نظام Admin Area</div>
+      <div class="section-desc">لوحة التحكم الرئيسية لإدارة حسابات الطلاب. الرابط: <a href="https://admin.joacademy.net/login" target="_blank" style="color: var(--accent2)">admin.joacademy.net</a> — تسجيل الدخول بالإيميل وكلمة السر التي يزودك بها مسؤولك.</div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <h4>👥 Users — صفحة المستخدمين</h4>
+            <p>كيفية إدارة حسابات الطلاب والبحث عنها</p>
+            <a href="https://drive.google.com/file/d/1kWDoGSVd_2WJReHpzHC5SRbtrWXenyNn/view" target="_blank">▶ شاهد الفيديو</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <h4>🧾 Invoices — الفواتير</h4>
+            <p>كيفية التعامل مع الانفويس والفواتير</p>
+            <a href="https://drive.google.com/file/d/1NHopQMCftw1HEfM24zNk6ovM4yp2Z1Y8/view" target="_blank">▶ شاهد الفيديو</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <h4>🚚 Delivery — التوصيل</h4>
+            <p>كيفية التعامل مع صفحة الديليفري</p>
+            <a href="https://drive.google.com/file/d/1mF7wPKGV5rw63EbferKzo_u8H9HkAi40/view" target="_blank">▶ شاهد الفيديو</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <h4>🎓 Scholarship — المنح</h4>
+            <p>كيفية التعامل مع صفحة المنح والمساعدات</p>
+            <a href="https://drive.google.com/file/d/1s0bwYN9czWU3FWFj-2--eid49LrVz6se/view" target="_blank">▶ شاهد الفيديو</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <h4>🃏 Bulk Cards — بطاقات المكتبة</h4>
+            <p>فحص البطاقات: السعر، التفعيل، الحساب، البلوك</p>
+            <a href="https://drive.google.com/file/d/1r7k55Q2KGPK0z8_rZUUhwOJ2wX_lJBF4/view" target="_blank">▶ شاهد الفيديو</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info">
+            <h4>🔁 Move — كيفية عمل الموف</h4>
+            <p>شرح عملية التحويل (موف) للطلاب</p>
+            <a href="https://drive.google.com/file/d/13QiFK8llmwpBB-9HVEzohMvpp5-HrX3l/view" target="_blank">▶ شاهد الفيديو</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRIO ── -->
+    <div class="section" id="section-trio">
+      <div class="section-title">📱 نظام TRIO للمكالمات</div>
+      <div class="section-desc">نظام استقبال وإجراء المكالمات. الرابط: <a href="http://omnicx.trio365.com/login" target="_blank" style="color: var(--accent2)">omnicx.trio365.com</a></div>
+      <div class="card" style="max-width:500px">
+        <div class="card-icon">📞</div>
+        <h3>TRIO Call System</h3>
+        <p>يُستخدم لاستقبال مكالمات العملاء والرد عليها. تأكد من تسجيل الدخول وضبط الحالة كـ"متاح" قبل بدء الشيفت.</p>
+        <div style="margin-top:14px">
+          <a href="http://omnicx.trio365.com/login" target="_blank" class="card-link">فتح النظام ←</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROBLEMS TECHNICAL (فنية/لوجستية) ── -->
+    <div class="section" id="section-problems-technical">
+      <div class="section-title">🔧 المشاكل الفنية / اللوجستية</div>
+      <div class="section-desc">اختر نوع المشكلة لعرض التفاصيل وكيفية رفع التيكت المناسب.</div>
+
+      <div class="problem-categories" id="cats-technical">
+        <button class="cat-btn" onclick="showDetail('technical','تحويل','🔄',detailTechnical.tahweel)"><span class="cat-icon">🔄</span>تحويل</button>
+        <button class="cat-btn" onclick="showDetail('technical','شبابيك','🪟',detailTechnical.shabbeek)"><span class="cat-icon">🪟</span>شبابيك</button>
+        <button class="cat-btn" onclick="showDetail('technical','البطاقات','🃏',detailTechnical.cards)"><span class="cat-icon">🃏</span>البطاقات</button>
+        <button class="cat-btn" onclick="showDetail('technical','استرداد','💰',detailTechnical.esterdad)"><span class="cat-icon">💰</span>استرداد</button>
+        <button class="cat-btn" onclick="showDetail('technical','المنح والمساعدات','🎓',detailTechnical.menah)"><span class="cat-icon">🎓</span>المنح والمساعدات</button>
+        <button class="cat-btn" onclick="showDetail('technical','دورات ومعلمين','👨‍🏫',detailTechnical.courses)"><span class="cat-icon">👨‍🏫</span>دورات ومعلمين</button>
+        <button class="cat-btn" onclick="showDetail('technical','التوصيل','🚚',detailTechnical.delivery)"><span class="cat-icon">🚚</span>التوصيل</button>
+        <button class="cat-btn" onclick="showDetail('technical','مالية','💳',detailTechnical.maliya)"><span class="cat-icon">💳</span>مالية (مدفوعات وأقساط)</button>
+        <button class="cat-btn" onclick="showDetail('technical','مستودع','📦',detailTechnical.mustawda3)"><span class="cat-icon">📦</span>مستودع</button>
+        <button class="cat-btn" onclick="showDetail('technical','الترقيات','⬆️',detailTechnical.taragiyat)"><span class="cat-icon">⬆️</span>الترقيات</button>
+      </div>
+
+      <div class="problem-detail" id="detail-technical">
+        <div class="detail-header">
+          <button class="back-btn" onclick="closeDetail('technical')">← رجوع</button>
+          <h3 id="detail-technical-title"></h3>
+        </div>
+        <div class="sub-items" id="detail-technical-body"></div>
+      </div>
+    </div>
+
+    <!-- ── PROBLEMS TECH2 (تقنية) ── -->
+    <div class="section" id="section-problems-tech2">
+      <div class="section-title">💻 المشاكل التقنية</div>
+      <div class="section-desc">اختر نوع المشكلة لعرض التفاصيل وكيفية التعامل معها.</div>
+
+      <div class="problem-categories" id="cats-tech2">
+        <button class="cat-btn" onclick="showDetail('tech2','الحسابات','👤',detailTech2.accounts)"><span class="cat-icon">👤</span>الحسابات</button>
+        <button class="cat-btn" onclick="showDetail('tech2','الدورات والملفات','📁',detailTech2.files)"><span class="cat-icon">📁</span>الدورات والملفات</button>
+        <button class="cat-btn" onclick="showDetail('tech2','التطبيق أو المنصة','📲',detailTech2.app)"><span class="cat-icon">📲</span>التطبيق أو المنصة</button>
+        <button class="cat-btn" onclick="showDetail('tech2','أجهزة','🖥️',detailTech2.devices)"><span class="cat-icon">🖥️</span>أجهزة</button>
+        <button class="cat-btn" onclick="showDetail('tech2','System Down','🔴',detailTech2.sysdown)"><span class="cat-icon">🔴</span>System Down</button>
+        <button class="cat-btn" onclick="showDetail('tech2','أخرى','❓',detailTech2.other)"><span class="cat-icon">❓</span>أخرى (مشاكل تقنية أخرى)</button>
+      </div>
+
+      <div class="problem-detail" id="detail-tech2">
+        <div class="detail-header">
+          <button class="back-btn" onclick="closeDetail('tech2')">← رجوع</button>
+          <h3 id="detail-tech2-title"></h3>
+        </div>
+        <div class="sub-items" id="detail-tech2-body"></div>
+      </div>
+    </div>
+
+    <!-- ── PROBLEMS OTHER ── -->
+    <div class="section" id="section-problems-other">
+      <div class="section-title">📋 استفسارات وأخرى</div>
+      <div class="section-desc">اختر نوع التيكت لعرض التفاصيل وكيفية الإجراء الصحيح.</div>
+
+      <div class="problem-categories" id="cats-other">
+        <button class="cat-btn" onclick="showDetail('other','استفسار أو اقتراح','💡',detailOther.inquiry)"><span class="cat-icon">💡</span>استفسار أو اقتراح</button>
+        <button class="cat-btn" onclick="showDetail('other','التواصل والتعاون التجاري','🤝',detailOther.bizdev)"><span class="cat-icon">🤝</span>التواصل والتعاون التجاري</button>
+        <button class="cat-btn" onclick="showDetail('other','شكوى أو بلاغ','⚠️',detailOther.complaints)"><span class="cat-icon">⚠️</span>شكوى أو بلاغ</button>
+        <button class="cat-btn" onclick="showDetail('other','مبيعات','💼',detailOther.sales)"><span class="cat-icon">💼</span>مبيعات</button>
+        <button class="cat-btn" onclick="showDetail('other','Junk','🗑️',detailOther.junk)"><span class="cat-icon">🗑️</span>Junk</button>
+      </div>
+
+      <div class="problem-detail" id="detail-other">
+        <div class="detail-header">
+          <button class="back-btn" onclick="closeDetail('other')">← رجوع</button>
+          <h3 id="detail-other-title"></h3>
+        </div>
+        <div class="sub-items" id="detail-other-body"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+// ─── NAV ───
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) {
+      n.classList.add('active');
+    }
+  });
+
+  const progMap = {
+    overview: 16, channels: 24, links: 32,
+    crm: 48, admin: 64, trio: 72,
+    'problems-technical': 80, 'problems-tech2': 88, 'problems-other': 100
+  };
+  document.getElementById('progress').style.width = (progMap[id] || 16) + '%';
+}
+
+// ─── SUB TOGGLES ───
+function toggleSub(el) {
+  el.classList.toggle('open');
+  const content = el.nextElementSibling;
+  content.classList.toggle('open');
+}
+
+// ─── PROBLEM DATA ───
+const detailTechnical = {
+  tahweel: [
+    { title: 'كيفية رفع تيكت تحويل', body: 'يتم رفع تيكت <strong>تحويل</strong> باستخدام الخيارات المحددة في CRM. مرفق فيديو شرح الموف: <a href="https://drive.google.com/file/d/13QiFK8llmwpBB-9HVEzohMvpp5-HrX3l/view" target="_blank" style="color:var(--accent2)">شاهد الفيديو</a>', type:'tip' }
+  ],
+  shabbeek: [
+    { title: 'إضافة حظر', body: 'يتم رفع التيكت <strong>غير محلول</strong> مع ذكر الأسباب.' },
+    { title: 'فك الحظر', body: 'يتم رفع التيكت <strong>غير محلول</strong> وعدم التأكيد للطالب بأن الحظر سيتم إزالته.', type:'note', noteText:'⚠️ لا تؤكد للطالب إزالة الحظر مباشرة.' },
+    { title: 'أخرى', body: 'أي استفسار عن ماهية شبابك أو مشكلة غير مذكورة. إذا تمت الإجابة من موظف الخط الأول: تيكت <strong>محلول</strong>. إذا لم تتم: تيكت <strong>غير محلول</strong> مع التفاصيل.' }
+  ],
+  cards: [
+    { title: 'كيفية رفع تيكت البطاقات', body: 'يتم رفع تيكت <strong>البطاقات</strong> باستخدام الخيارات الموضحة في CRM. للتشييك على البطاقات استخدم صفحة Bulk Cards في Admin Area.' }
+  ],
+  esterdad: [
+    { title: 'كيفية رفع تيكت استرداد', body: 'يتم رفع تيكت <strong>استرداد</strong> باستخدام الخيارات الموضحة في CRM مع ذكر التفاصيل الكاملة.' }
+  ],
+  menah: [
+    { title: 'كيفية رفع تيكت المنح والمساعدات', body: 'يتم رفع تيكت <strong>المنح والمساعدات</strong> باستخدام الخيارات الموضحة في CRM.' }
+  ],
+  courses: [
+    { title: 'كيفية رفع تيكت دورات ومعلمين', body: 'يتم رفع تيكت <strong>دورات ومعلمين</strong> باستخدام الخيارات الموضحة في CRM.' }
+  ],
+  delivery: [
+    { title: 'كيفية رفع تيكت التوصيل', body: 'يتم رفع تيكت <strong>التوصيل</strong> باستخدام الخيارات الموضحة في CRM مع مراعاة حالة الأوردر وكل حالة لها التصرف المناسب بها.' }
+  ],
+  maliya: [
+    { title: 'كيفية رفع تيكت مالية (مدفوعات وأقساط)', body: 'يتم رفع تيكت <strong>مالية</strong> باستخدام الخيارات الموضحة في CRM مع ذكر جميع تفاصيل الدفع أو القسط.' }
+  ],
+  mustawda3: [
+    { title: 'كيفية رفع تيكت مستودع', body: 'يتم رفع تيكت <strong>مستودع</strong> باستخدام الخيارات الموضحة في CRM مع التفاصيل الكاملة.' }
+  ],
+  taragiyat: [
+    { title: 'أنواع الترقيات', body: '• الترقية من مسجل إلى مباشر<br>• الترقية من بكج إلى أعلى<br>• الترقية من مسجل إلى تفاعلي<br>• الترقية من تفاعلي إلى مباشر<br>• أخرى (يُكتب في التفاصيل)' },
+    { title: 'إجراء الترقيات', body: 'جميع الترقيات حالياً تتم من قسم المبيعات. يتم تحويل الطالب لقسم المبيعات في حالة رغبته بالترقية.', type:'tip' },
+    { title: 'إلغاء ترقية تمت بالخطأ', body: '1- إذا كانت تخص أوردر توصيل: يُرفع تيكت <strong>توصيل</strong>.<br>2- إذا كانت تخص أوردر أقساط: يُرفع تيكت <strong>أقساط</strong>.', type:'note', noteText:'⚠️ يجب إخبار الطالب بعدم الدفع لحين إلغاء الترقية سواء كاش أو أقساط.' }
+  ]
+};
+
+const detailTech2 = {
+  accounts: [
+    { title: 'كيفية رفع تيكت الحسابات', body: 'يتم رفع تيكت <strong>الحسابات</strong> باستخدام الخيارات الموضحة في CRM مع تفاصيل مشكلة الحساب.' }
+  ],
+  files: [
+    { title: 'كيفية رفع تذكرة الدورات والملفات', body: 'يتم رفع تذكرة <strong>الدورات والملفات</strong> باستخدام الخيارات الموضحة في CRM.' }
+  ],
+  app: [
+    { title: 'كيفية رفع تذكرة التطبيق أو المنصة', body: 'يتم رفع التذكرة باستخدام الخيارات الموضحة في CRM. للاطلاع على تفصيل مشاكل التطبيق: <a href="https://docs.google.com/spreadsheets/d/1cgnZdlw3JQ65YcHodpdX1e4On8nTO3Zf6r4jCfm3Zm0/edit" target="_blank" style="color:var(--accent2)">اضغط هنا</a>' }
+  ],
+  devices: [
+    { title: 'كيفية رفع تذكرة أجهزة', body: 'يتم رفع التذكرة باستخدام الخيارات الموضحة في CRM. للاطلاع على تفصيل مشاكل الأجهزة: <a href="https://docs.google.com/spreadsheets/d/1cgnZdlw3JQ65YcHodpdX1e4On8nTO3Zf6r4jCfm3Zm0/edit" target="_blank" style="color:var(--accent2)">اضغط هنا</a>' }
+  ],
+  sysdown: [
+    { title: 'متى يُستخدم System Down؟', body: 'في حالة وقوع مشكلة أو تحديث على النظام وكان تأثيرها على فئة كبيرة من الطلبة.', type:'note', noteText:'⚠️ يتم التعميم بالرفع تحت هذا البند قبل استخدامه. لا تستخدمه بشكل فردي.' }
+  ],
+  other: [
+    { title: 'أخرى (مشاكل تقنية أخرى)', body: 'يُستخدم لأي مشكلة تقنية غير مذكورة في الخيارات. المشاكل المتكررة لها فيديوهات جاهزة بخطوات الحل، يتم إرسالها للطالب ورفع التيكت محلول.', type:'tip' },
+    { title: 'إذا لم يتوفر الحل لدى الخط الأول', body: 'يُرفع تيكت غير محلول مع: فيديو المشكلة + مواصفات الجهاز + التفاصيل الكاملة.' }
+  ]
+};
+
+const detailOther = {
+  inquiry: [
+    { title: 'أنواع الاستفسارات', body: '• استفسارات عن العروض والخدمات<br>• استفسارات عن المراكز والمكتبات<br>• استفسارات عن الوزارة<br>• استفسار عن كن سفيراً (مندوباً)<br>• التوظيف<br>• اقتراحات<br>• عن الشركة<br>• استفسار عن الإيفنتات' },
+    { title: 'تنبيه هام', body: '', type:'note', noteText:'⚠️ على جميع الموظفين متابعة التعميمات المستمرة للتمكن من الإجابة على استفسارات الطلاب المختلفة.' }
+  ],
+  bizdev: [
+    { title: 'أنواع التواصل التجاري', body: '• تواصل مع شخص محدد<br>• مكتبات<br>• تواصل أو تعاون مؤسسات<br>• أخرى' },
+    { title: 'كيفية رفع التذكرة', body: 'يتم رفع تذكرة <strong>التواصل والتعاون التجاري</strong> باستخدام الخيارات الموضحة في CRM.' }
+  ],
+  complaints: [
+    { title: '⚠️ شكوى', body: 'تواصل العميل بشكوى على شخص أو خدمة بسبب ضرر أو تقصير أو مشكلة وصلت له شخصياً. يُرفع التيكت بالتفاصيل الكاملة <strong>غير محلول</strong>.', type:'note', noteText:'الشكوى = حق شخصي أو ضرر مباشر على المستخدم.' },
+    { title: '🚨 بلاغ', body: 'يُستخدم عند وجود مخالفة للقوانين، سياسة المنصة، خطر على الطلبة، سمعة المنصة، إساءة عامة، أو سلوك غير أخلاقي أو أمني — حتى لو لم يتأثر المتواصل شخصياً.', type:'note', noteText:'البلاغ = مخالفة عامة لا تشترط تأثيراً مباشراً على المتواصل.' }
+  ],
+  sales: [
+    { title: 'خطأ موظف', body: 'تواصل الطالب وأخبرنا أن طلبه غير متوافق مع ما أُخبر به من موظف المبيعات، أو تم تزويده بمعلومات خاطئة. يُرفع التيكت <strong>غير محلول</strong> بالتفاصيل الكاملة.' },
+    { title: 'تأكيد على تحويل العميل للمبيعات', body: 'تواصل الطالب وطلب التحويل لقسم المبيعات وتم التحويل. يُرفع التيكت بعد إتمام التحويل.', type:'tip' }
+  ],
+  junk: [
+    { title: 'متى يُستخدم Junk؟', body: '• العميل قطع الخط قبل إخبارنا بمشكلته<br>• العميل تواصل بالخطأ ويريد جهة أو شركة أخرى', type:'note', noteText:'⚠️ لا تستخدم Junk إلا في هاتين الحالتين فقط.' }
+  ]
+};
+
+// ─── SHOW / CLOSE DETAIL ───
+function showDetail(section, title, icon, items) {
+  document.querySelectorAll(`#cats-${section} .cat-btn`).forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  document.getElementById(`detail-${section}-title`).textContent = icon + ' ' + title;
+  const body = document.getElementById(`detail-${section}-body`);
+  body.innerHTML = items.map((item, i) => `
+    <div class="sub-item">
+      <div class="sub-toggle" onclick="toggleSub(this)">
+        <span>${item.title}</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="sub-content">
+        ${item.body}
+        ${item.type === 'note' && item.noteText ? `<div class="note">${item.noteText}</div>` : ''}
+        ${item.type === 'tip' && !item.noteText ? `<div class="tip">✅ اتبع الإجراء الموضح في CRM.</div>` : ''}
+        ${item.type === 'tip' && item.noteText ? `<div class="tip">${item.noteText}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById(`detail-${section}`).classList.add('open');
+}
+
+function closeDetail(section) {
+  document.getElementById(`detail-${section}`).classList.remove('open');
+  document.querySelectorAll(`#cats-${section} .cat-btn`).forEach(b => b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
